@@ -19,7 +19,7 @@ body {
 
 qc-app {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
@@ -29,4 +29,9 @@ qc-app {
 div.spacer {
   display: flex;
   flex: 1;
+}
+
+qc-charts,
+qc-explorer {
+  min-height: 0;
 }

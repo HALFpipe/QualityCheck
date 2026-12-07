@@ -28,7 +28,7 @@ export class Model {
   preprocStatuses: { [key: string]: Array<PreprocStatus> } = {};
   nodeErrors: { [key: string]: Array<NodeError> } = {};
 
-  locationProperty: LocationProperty = new LocationProperty();
+  locationProperty: LocationProperty;
 
   ratingPropertiesByHash: Map<string, RatingProperty> = new Map<string, RatingProperty>();
 
@@ -147,6 +147,7 @@ export class Model {
       ...reportPromises,
     ]);
     await model.sort();
+    model.locationProperty = new LocationProperty(model.imgsArray[0]?.hash);
     return model;
   }
 }
