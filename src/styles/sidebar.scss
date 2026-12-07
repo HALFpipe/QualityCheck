@@ -1,156 +1,70 @@
 @import "./variables";
 
 qc-sidebar {
-  position: relative;
-  height: 100%;
-  width: 48px;
-  min-width: 48px;
-
-  user-select: none;
-
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 8px 12px;
+  background: $pane-background-color;
+  border-bottom: 1px solid $section-border-color;
 
-  padding: 6px 0 6px 0;
-
-  background-color: $pane-background-color;
-  border-right: 3px solid $pane-border-color;
-
-  z-index: 1000;
-
-  > ul {
-    display: flex;
-    flex-direction: column;
-
-    list-style: none;
-    margin: 0;
-    padding: 0;
-
-    > li {
-      display: flex;
-      position: relative;
-      align-self: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 3px;
-      margin: 6px 0 6px 0;
-      background-color: darken($pane-background-color, 10%);
-
-      &::after {
-        content: "";
-        mask-size: 85% 85%;
-        mask-repeat: no-repeat;
-        mask-position: center;
-        background-color: $icon-color;
-        width: 100%;
-        height: 100%;
-      }
-
-      &:hover,
-      &.active {
-        cursor: pointer;
-        background-color: $icon-color;
-        box-shadow: 0px 0 3px rgba(0, 0, 0, 0.1);
-        &::after {
-          background-color: $icon-color-inverse;
-        }
-      }
-
-      &.menu-button::after {
-        mask-image: icon("menu/v6");
-      }
-    }
+  &[hidden],
+  > .report-sort[hidden] {
+    display: none;
   }
-}
 
-.active {
-  ul.dropdown-menu {
+  nav,
+  .report-sort,
+  .rating-actions {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
   }
-}
 
-ul.dropdown-menu {
-  display: none;
+  .rating-actions {
+    margin-left: auto;
+  }
 
-  flex-direction: column;
+  .report-sort {
+    padding: 4px;
+    background: $pane-border-color;
+    border: 1px solid $section-border-color;
+    border-radius: 6px;
 
-  position: absolute;
-
-  top: 0px;
-  left: 0px;
-
-  padding: 0;
-
-  transform: translateY(34px);
-
-  list-style: none;
-
-  background-color: lighten($pane-background-color, 4%);
-
-  border: 1px solid black;
-  border-radius: 2px;
-
-  font-size: 12.5px;
-
-  > li {
-    &:not(:first-child) {
-      > .dropdown-item {
-        border-top: 1.5px solid $pane-border-color;
-        &.hide {
-          border-top: none;
-        }
-      }
-    }
-
-    .dropdown-item,
-    a {
-      padding: 3px 12px;
-      display: block;
-      width: 100%;
-      height: 100%;
-
-      line-height: 18px;
-
-      &.hide {
-        display: none;
-      }
-    }
     > span {
-      padding-bottom: 8px;
-      font-style: italic;
+      padding: 0 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
     }
-    a {
-      &:hover {
-        background-color: $pane-background-color;
-      }
+  }
 
-      text-decoration: none;
-      color: black;
+  a,
+  button {
+    padding: 7px 10px;
+    border: 1px solid $section-border-color;
+    border-radius: 4px;
+    background: white;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
 
-      white-space: nowrap;
+    &:hover {
+      border-color: $icon-color;
+      background: $pane-background-color;
+    }
 
-      &.radio {
-        font-style: normal;
+    &[aria-current] {
+      background: $icon-color;
+      color: $icon-color-inverse;
+    }
 
-        &::before {
-          content: "";
-
-          display: inline-block;
-
-          mask-size: 85% 85%;
-          mask-repeat: no-repeat;
-          mask-position: center;
-          background-color: black;
-          width: 12px;
-          height: 12px;
-          mask-image: icon("radio_button_unchecked/v7");
-        }
-        &.active::before {
-          mask-image: icon("radio_button_checked/v7");
-        }
-      }
+    &[aria-disabled] {
+      opacity: 0.55;
+      cursor: default;
     }
   }
 }

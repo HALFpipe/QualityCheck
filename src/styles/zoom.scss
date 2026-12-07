@@ -146,3 +146,13 @@ button {
     mask-image: icon("sentiment_very_dissatisfied/v5");
   }
 }
+
+qc-zoom .back-to-reports {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid $pane-border-color;
+  border-radius: 4px;
+  background: white;
+  white-space: nowrap;
+  cursor: pointer;
+}

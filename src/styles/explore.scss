@@ -9,67 +9,99 @@ qc-explorer {
 
   overflow: hidden;
 
-  qc-navigator {
-    position: relative;
+  .report-list {
+    flex: 0 0 clamp(220px, 28vw, 360px);
+    border-right: 1px solid $section-border-color;
+    background: $pane-background-color;
+    overflow-y: auto;
+    padding: 10px;
 
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
+    .report-group + .report-group {
+      margin-top: 10px;
+    }
 
-    border-right: 3px solid $pane-border-color;
-    // background-color: rgb(245, 251, 247);
+    .report-group h2 {
+      margin: 0;
+      padding: 6px 8px;
+      border-bottom: 1px solid $section-border-color;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
 
-    padding: 0 8px;
+    a {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px;
+      color: inherit;
+      text-decoration: none;
+      border: 1px solid transparent;
+      border-radius: 4px;
 
-    height: 100vh;
-    .points {
-      position: relative;
-
-      height: 100vh;
-      overflow-y: scroll;
-
-      scrollbar-width: none;
-      &::-webkit-scrollbar {
-        width: 0px;
-        background: transparent;
+      &.subject-start {
+        border-top-color: $section-border-color;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
       }
 
-      &.left {
-        a.point {
-          margin-bottom: 12px;
-        }
+      &:hover {
+        background: white;
       }
 
-      &::before,
-      &::after {
-        content: "";
-        height: 50vh;
-        display: block;
-      }
-
-      a.point {
-        display: block;
-
-        white-space: nowrap;
-        text-overflow: ellipsis;
-        overflow: hidden;
-
-        &.last:not(:last-child) {
-          margin-bottom: 24px;
-        }
+      &[aria-current] {
+        background: white;
+        border-color: $icon-color;
       }
     }
 
-    canvas {
-      position: sticky;
-      top: 0;
-      height: 100%;
-      width: 32px;
+    small {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: 4px;
+    }
+
+    .report-tag {
+      display: inline-block;
+      padding: 2px 5px;
+      border-radius: 3px;
+
+      &.report-type { background: $report-type-tag-background; }
+      &.subject { background: $subject-tag-background; }
+      &.task { background: $task-tag-background; }
+      &.session { background: $session-tag-background; }
+      &.run { background: $run-tag-background; }
+    }
+
+    .report-rating {
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: white;
+      border: 1px solid #a3a3a3;
+      font-size: 0.8rem;
+      white-space: nowrap;
+
+      &[data-rating="good"] { background: $rating-good-background; }
+      &[data-rating="uncertain"] { background: $rating-uncertain-background; }
+      &[data-rating="bad"] { background: $rating-bad-background; }
+    }
+  }
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+
+    .report-list {
+      flex: 0 0 32%;
+      border-right: none;
+      border-bottom: 1px solid $pane-border-color;
     }
   }
 
   .container {
     flex-grow: 1;
+    min-width: 0;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
