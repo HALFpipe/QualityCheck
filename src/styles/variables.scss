@@ -19,3 +19,14 @@ $blue: rgba(138, 167, 244, 1);
 
 $orange: rgba(246, 202, 172, 1);
 $purple: rgba(183, 91, 246, 1);
+
+$section-border-color: #a3a3a3;
+$report-type-tag-background: lighten(blue, 45%);
+$subject-tag-background: lighten(red, 45%);
+$task-tag-background: lighten(green, 70%);
+$session-tag-background: lighten(magenta, 45%);
+$run-tag-background: lighten($cyan, 3%);
+
+$rating-good-background: #deefdf;
+$rating-bad-background: #f9e0df;
+$rating-uncertain-background: #fff1c9;

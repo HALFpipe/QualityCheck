@@ -24,6 +24,12 @@ export class App extends HTMLElement {
     super();
 
     this.viewModel = viewModel;
+    this.locationProperty = viewModel.model.locationProperty;
+    if (this.isLocationAvailable(location.hash)) {
+      this.locationProperty.set(Location.fromFragmentIdentifier(location.hash));
+    } else if (!this.isLocationAvailable(localStorage.getItem(this.locationProperty.propertyName))) {
+      this.locationProperty.reset();
+    }
 
     this.sidebar = new Sidebar(viewModel);
     this.appendChild(this.sidebar);
@@ -31,7 +37,6 @@ export class App extends HTMLElement {
     this.zoom = new Zoom(viewModel);
     this.charts = new Charts(viewModel);
 
-    this.locationProperty = this.viewModel.model.locationProperty;
     this.viewType = this.locationProperty.get().viewType;
     if (this.viewType == "charts") {
       this.appendChild(this.charts);
@@ -46,6 +51,15 @@ export class App extends HTMLElement {
     window.addEventListener("hashchange", this.onHashChange);
     window.addEventListener("popstate", this.onHashChange);
     document.addEventListener("keydown", this.onKeyDown);
+  }
+
+  private isLocationAvailable(fragment: string | null): boolean {
+    if (!fragment || !Location.validateFragmentIdentifier(fragment)) {
+      return false;
+    }
+    const loc = Location.fromFragmentIdentifier(fragment);
+    return loc.viewType === "charts" ||
+      Boolean(loc.sortKey && loc.hash && Object.prototype.hasOwnProperty.call(this.viewModel.model.imgsByHash, loc.hash));
   }
 
   navigateToFragmentIdentifier = (fi: string): void => {
@@ -128,7 +142,7 @@ export class App extends HTMLElement {
   };
   onLocationChange = (loc: Location): void => {
     if (loc.hash && !(loc.hash in this.viewModel.model.imgsByHash)) {
-      this.navigateToFragmentIdentifier(Location.default().toFragmentIdentifier());
+      this.locationProperty.reset();
       return;
     }
     history.replaceState(null, "", loc.toFragmentIdentifier());

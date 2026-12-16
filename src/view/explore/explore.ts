@@ -1,7 +1,7 @@
 import { ViewModel } from "../../view-model";
 import { Location, Img, SortKey, entities } from "../../model";
 
-import { Navigator } from "./navigator";
+import { ReportList } from "./report-list";
 import { RatingButtonGroup } from "../rating";
 import { Attribute, h, t } from "../render";
 import { PointFactory } from "../point";
@@ -24,8 +24,7 @@ export class Explore extends HTMLElement {
 
   sortKey: SortKey | null = null;
 
-  byTypeNavigator: Navigator;
-  bySubjectNavigator: Navigator;
+  reportLists: Record<SortKey, ReportList>;
 
   constructor(viewModel: ViewModel) {
     super();
@@ -88,14 +87,10 @@ export class Explore extends HTMLElement {
       )
     );
 
-    this.byTypeNavigator = new Navigator(
-      this.viewModel.navigatorViewModel.items.type,
-      this.viewModel.navigatorViewModel.leafNodesByHash.type
-    );
-    this.bySubjectNavigator = new Navigator(
-      this.viewModel.navigatorViewModel.items.sub,
-      this.viewModel.navigatorViewModel.leafNodesByHash.sub
-    );
+    this.reportLists = {
+      sub: new ReportList(viewModel, "sub"),
+      type: new ReportList(viewModel, "type"),
+    };
   }
 
   clearChildren = (elem: HTMLElement): void => {
@@ -137,28 +132,20 @@ export class Explore extends HTMLElement {
       // TODO show some kind of error
     }
 
+    if (loc.viewType !== "explore") {
+      return;
+    }
     if (loc.sortKey !== this.sortKey) {
-      if (this.sortKey === null) {
-        if (loc.sortKey === "type") {
-          this.insertBefore(this.byTypeNavigator, this.firstChild);
-        } else if (loc.sortKey === "sub") {
-          this.insertBefore(this.bySubjectNavigator, this.firstChild);
-        }
-      } else {
-        if (loc.sortKey === "type") {
-          this.replaceChild(this.byTypeNavigator, this.bySubjectNavigator);
-        } else if (loc.sortKey === "sub") {
-          this.replaceChild(this.bySubjectNavigator, this.byTypeNavigator);
-        } else {
-          this.removeChild(this.firstChild);
-        }
+      if (this.sortKey) {
+        this.reportLists[this.sortKey].element.remove();
       }
       this.sortKey = loc.sortKey;
+      if (this.sortKey) {
+        this.prepend(this.reportLists[this.sortKey].element);
+      }
     }
-    if (this.sortKey === "type") {
-      this.byTypeNavigator.onLocationChange(loc);
-    } else if (this.sortKey === "sub") {
-      this.bySubjectNavigator.onLocationChange(loc);
+    if (this.sortKey) {
+      this.reportLists[this.sortKey].select(loc.hash);
     }
   }
 }

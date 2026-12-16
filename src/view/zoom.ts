@@ -41,7 +41,8 @@ export class Zoom extends HTMLElement {
     });
     this.appendChild(h("div", [new Attribute("class", "container")], [this.imgElement]));
 
-    const closeButton = h("li", [new Attribute("class", "button close")], []);
+    const closeButton = h("button", [new Attribute("type", "button"),
+      new Attribute("class", "back-to-reports")], [t("Back to reports")]);
     closeButton.addEventListener("click", () => {
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "q" }));
     });
@@ -67,7 +68,7 @@ export class Zoom extends HTMLElement {
           "ul",
           [],
           [
-            closeButton,
+            h("li", [], [closeButton]),
             h("li", [new Attribute("class", "points")], [this.pointContainer]),
             h("li", [new Attribute("class", "buttons")], [this.ratingButtonGroup]),
             h("li", [new Attribute("class", "buttons")], [previousButton, nextButton]),
