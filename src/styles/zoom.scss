@@ -14,6 +14,7 @@ qc-zoom {
   > .container {
     width: 100vw;
     height: calc(100vh - 48px);
+    overflow: hidden;
 
     img {
       width: 100%;
@@ -21,6 +22,10 @@ qc-zoom {
 
       object-fit: cover;
       image-rendering: crisp-edges;
+
+      &.magnified {
+        transform: scale(2);
+      }
     }
   }
 

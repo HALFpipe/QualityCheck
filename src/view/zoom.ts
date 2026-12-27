@@ -36,6 +36,7 @@ export class Zoom extends HTMLElement {
     }
 
     this.imgElement = h("img", [], []) as HTMLImageElement;
+    this.imgElement.title = "Hold Shift to zoom in further";
     this.imgElement.addEventListener("click", () => {
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "q" }));
     });
@@ -105,11 +106,35 @@ export class Zoom extends HTMLElement {
             y1 = 100;
           }
           this.imgElement.style.objectPosition = `${x1}% ${y1}%`;
+          this.imgElement.style.transformOrigin = this.imgElement.style.objectPosition;
         });
       },
       false
     );
   }
+
+  connectedCallback(): void {
+    document.addEventListener("keydown", this.onShift);
+    document.addEventListener("keyup", this.onShift);
+    window.addEventListener("blur", this.resetZoom);
+  }
+
+  disconnectedCallback(): void {
+    document.removeEventListener("keydown", this.onShift);
+    document.removeEventListener("keyup", this.onShift);
+    window.removeEventListener("blur", this.resetZoom);
+    this.resetZoom();
+  }
+
+  onShift = (event: KeyboardEvent): void => {
+    if (event.key === "Shift") {
+      this.imgElement.classList.toggle("magnified", event.shiftKey);
+    }
+  };
+
+  resetZoom = (): void => {
+    this.imgElement.classList.remove("magnified");
+  };
 
   onLocationChange(loc: Location): void {
     if (loc.hash in this.imgsByHash) {
