@@ -30,3 +30,11 @@ div.spacer {
   display: flex;
   flex: 1;
 }
+
+qc-rating-buttons > label {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 12px;
+  white-space: nowrap;
+}
