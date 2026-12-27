@@ -17,6 +17,8 @@ export class RatingButtonGroup extends HTMLElement {
 
   ratingButton: { [key in Rating]?: HTMLElement } = {};
 
+  private autoAdvance = h("input", [new Attribute("type", "checkbox")], []);
+
   constructor(viewModel: ViewModel) {
     super();
 
@@ -35,10 +37,19 @@ export class RatingButtonGroup extends HTMLElement {
         if (this.ratingProperty.get() === rating) {
           this.ratingProperty.set("none");
         } else {
-          this.ratingProperty.set(rating);
+          this.rate(rating);
         }
       });
       this.appendChild(this.ratingButton[rating]);
+    }
+
+    this.appendChild(h("label", [], [this.autoAdvance, t(" Next after rating")]));
+  }
+
+  rate(rating: Rating): void {
+    this.ratingProperty.set(rating);
+    if (this.autoAdvance.checked) {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "d" }));
     }
   }
 

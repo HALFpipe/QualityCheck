@@ -62,6 +62,7 @@ export class App extends HTMLElement {
   };
   onKeyDown = (event: KeyboardEvent): void => {
     const loc = this.locationProperty.get();
+    const key = event.key.toLowerCase();
     let fragmentIdentifier = null;
     if (event.key === "a" || event.key === "A" || event.keyCode === 37) {
       // previous
@@ -79,17 +80,12 @@ export class App extends HTMLElement {
           fragmentIdentifier = item.nextSibling.href;
         }
       }
-    } else if (event.key === "w" || event.key === "W") {
-      if (loc.hash) {
-        this.viewModel.model.ratingPropertiesByHash.get(loc.hash).set("good");
-      }
-    } else if (event.key === "s" || event.key === "S") {
-      if (loc.hash) {
-        this.viewModel.model.ratingPropertiesByHash.get(loc.hash).set("uncertain");
-      }
-    } else if (event.key === "x" || event.key === "X") {
-      if (loc.hash) {
-        this.viewModel.model.ratingPropertiesByHash.get(loc.hash).set("bad");
+    } else if (key === "w" || key === "s" || key === "x") {
+      // A held key must not rate the next images as they appear.
+      if (loc.hash && !event.repeat) {
+        const ratings = { w: "good", s: "uncertain", x: "bad" } as const;
+        const view = loc.viewType === "zoom" ? this.zoom : this.explore;
+        view.ratingButtonGroup.rate(ratings[key]);
       }
     } else if (event.key === "q" || event.key === "Q" || event.keyCode === 27) {
       // esc
